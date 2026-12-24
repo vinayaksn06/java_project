@@ -4,16 +4,17 @@ Good Goods is a mobile-ready storefront packaged as an Android app with Capacito
 
 ## Supabase setup
 
-1. Create a Supabase project named `e-cart` in your account. Mumbai (`ap-south-1`) is a reasonable region for an India-focused shop; choose the region closest to your customers.
-2. In the Supabase SQL Editor, run [`supabase/migrations/20261224000000_storefront.sql`](./supabase/migrations/20261224000000_storefront.sql).
-3. Copy the Project URL and the **publishable/anon** key from the Supabase project API settings. These are intended for a client app; never put a `service_role` key in this app or repository.
-4. For local builds, copy `.env.example` to `.env` and set `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+Project `e-cart` has been created on the Free plan in South Asia (Mumbai). Its project reference is `nhdtmudrslkvgkkjemlc`, and its URL is `https://nhdtmudrslkvgkkjemlc.supabase.co`.
+
+The storefront migration has been applied to this project. For a fresh environment, run [`supabase/migrations/20261224000000_storefront.sql`](./supabase/migrations/20261224000000_storefront.sql) in the Supabase SQL Editor.
+
+Copy the Project URL and the **publishable/anon** key from the Supabase project API settings for local builds. These are intended for a client app; never put a `service_role` key in this app or repository. Copy `.env.example` to `.env` and set `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
 
 The migration seeds the current catalog, enables row-level security, permits public reads only for active products, and exposes a validated `create_order` RPC. Orders and delivery information cannot be read or changed through the public table API. The RPC recalculates totals from database prices. Promo codes remain `SAVE10`, `WELCOME15` (₹100 minimum), and `FREESHIP`; shipping remains ₹5.95 below ₹75. Tax is intentionally zero until the shop's applicable tax rules are configured.
 
 ## Build the web assets
 
-Install Node.js 20 or newer, then:
+Install Node.js 24 or newer, then:
 
 ```powershell
 npm install
@@ -24,7 +25,7 @@ npm run build
 
 ## Build an Android APK
 
-Install Node.js 20+, JDK 17, and the Android SDK. Then:
+Install Node.js 24+, JDK 21, and the Android SDK. Then:
 
 ```powershell
 npm install
