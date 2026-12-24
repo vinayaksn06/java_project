@@ -1,0 +1,21 @@
+{
+  "name": "good-goods-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Good Goods storefront packaged for Android with Supabase backend",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build-web.js",
+    "android:add": "npm run build && cap add android",
+    "android:sync": "npm run build && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}
