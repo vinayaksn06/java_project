@@ -38,6 +38,12 @@ cd android
 
 The installable debug APK is written to `android\app\build\outputs\apk\debug\app-debug.apk`. The generated `android` directory and APK are ignored by Git; the app source, Capacitor configuration, Supabase migration, and build workflow are version controlled.
 
+## Publish the website with Netlify
+
+The repository includes a Netlify build configuration. Push it to GitHub, then in Netlify choose **Add new site** → **Import an existing project** and connect the repository. Netlify uses `npm run build` and publishes the generated `www` directory.
+
+Before deploying, set `SUPABASE_URL` and `SUPABASE_ANON_KEY` in the site's **Site configuration → Environment variables**. Both are required for a production build; use the Supabase publishable/anon key, never the `service_role` key. Trigger a deploy after saving the variables. Netlify will provide a public `*.netlify.app` URL; you can add a custom domain in the site's domain settings.
+
 ## GitHub Actions APK
 
 Push this repository to GitHub and add repository Actions secrets named `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The workflow builds a debug APK on pushes to `main`, pull requests, or manual dispatch, then uploads it as the `good-goods-debug-apk` workflow artifact. A store-distributable release also needs an Android signing keystore and a release-signing workflow; do not commit signing credentials.
